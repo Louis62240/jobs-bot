@@ -94,3 +94,11 @@ carrieres:
     - {nom: Withings, ats: workable, id: withings}
     - {nom: Matera, ats: recruitee, id: matera}
     - {nom: Believe, ats: smartrecruiters, id: believe}
+
+# Page /stages du portfolio : à chaque passage, les offres de ce profil envoyées sur Discord
+# ces `jours` derniers jours sont écrites dans `fichier` (la page les ajoute à sa liste).
+# Le fichier est protégé du rsync --delete du portfolio (exclu dans son deploy.yml).
+site_stages:
+  profil: stage-asso
+  fichier: /var/www/wii-portfolio/stages/bot.js
+  jours: 60

@@ -4,6 +4,7 @@ import argparse
 import logging
 from collections import Counter
 
+from jobbot import site_stages
 from jobbot.config import ROOT, load, require
 from jobbot.filters import CityResolver, evaluate
 from jobbot.health import Health, publish
@@ -179,6 +180,14 @@ def run(seed: bool = False, dry_run: bool = False, profil: str | None = None,
         if failed:
             problems[f"discord:{p.id}"] = f"profil {p.id} : {failed} offre(s) non envoyée(s) sur Discord"
         total += sent
+    if not (dry_run or seed):
+        try:  # page /stages du portfolio : jamais une raison de faire échouer le passage
+            n = site_stages.export(store, cfg)
+            if n is not None:
+                log.info("site_stages : %d offres exportées vers la page /stages", n)
+        except Exception as e:
+            log.exception("site_stages : export impossible")
+            problems["site_stages"] = f"export de la page /stages impossible : {type(e).__name__}"
     if health:
         publish(health.update(problems), env.get("DISCORD_LOGS_WEBHOOK_URL", ""))
     return total
